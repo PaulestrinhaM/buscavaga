@@ -52,10 +52,10 @@ def _vaga(local="Remoto", descricao="Vaga 100% remota para todo o Brasil."):
 REMOTO = {"modalidade": "remoto", "evidencia": "Vaga 100% remota"}
 
 
-def test_crm_com_nota_10_vira_6():
+def test_operacoes_com_nota_10_vira_8():
     v = _vaga()
     vale, _ = triagem.aplicar_veredito(v, {"vale": True, "area": "operacoes_tecnicas", **REMOTO, "nota": 10})
-    assert vale and v.score == 6
+    assert vale and v.score == 8
 
 
 def test_dados_mantem_a_nota():

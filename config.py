@@ -39,6 +39,12 @@ CARGOS_OPERACOES = [
     "analista de martech", "martech",
     "analista de integracao de sistemas", "analista de web analytics",
     "analista de performance digital",
+    # vizinhos tecnicos (dez/2026): onde a experiencia dele e de pleno
+    "analista de implantacao", "consultor de implantacao", "consultora de implantacao",
+    "analista de implementacao", "analista de onboarding", "implantacao de sistemas",
+    "marketing automation", "automacao de marketing", "analista de automacao de processos",
+    "analista de rpa", "analista de tracking", "analista de mensuracao",
+    "analista de integracao", "analista de integracoes",
 ]
 CARGOS_FORTES = CARGOS_DADOS + CARGOS_OPERACOES
 
@@ -47,10 +53,12 @@ CARGOS_FORTES = CARGOS_DADOS + CARGOS_OPERACOES
 CARGOS_AMBIGUOS = [
     "analista", "business analyst", "consultor", "consultora",
     "analista de sistemas", "analista de negocios", "product analyst",
+    "analista de suporte", "analista de produto",
 ]
 QUALIFICADORES = [
     "dado*", "data", "bi", "analytics", "crm", "integrac*", "ops",
     "growth", "inteligencia de mercado", "martech", "midia*", "marketing digital",
+    "implantac*", "api", "saas", "automac* de processos", "n8n",
 ]
 
 # ---------------------------------------------------------------- filtro nivel 3
@@ -215,6 +223,8 @@ TERMOS_BUSCA = [
     "revenue operations",
     "analista de CRM",
     "analista de integracao",
+    "analista de implantacao",
+    "web analytics",
 ]
 PAIS_ADZUNA = "br"
 # Repescagem (IA lendo vaga de titulo nao reconhecido) so para fonte brasileira: nas
@@ -243,6 +253,8 @@ PAGINAS_GUPY = 3        # 100 vagas por pagina, por termo de busca (so remotas)
 TERMOS_GUPY = [
     "dados", "data", "BI", "business intelligence", "analytics",
     "CRM", "integracao", "marketing operations", "revenue operations",
+    # vizinhos tecnicos (dez/2026)
+    "implantacao", "onboarding", "web analytics", "automacao de marketing", "martech",
 ]
 # Cidades da regiao buscadas sem termo: presencial e hibrido valem, e o filtro de
 # titulo decide depois. Caxias publica centenas por semana, por isso mais paginas.
@@ -266,8 +278,9 @@ BOARDS = [
 TERMOS_LINKEDIN = [
     "analista de dados", "engenheiro de dados", "analista de BI",
     "business intelligence", "analytics engineer", "analista de CRM",
+    "analista de implantação",
 ]
-TERMOS_LINKEDIN_REGIAO = ["dados", "BI", "CRM"]
+TERMOS_LINKEDIN_REGIAO = ["dados", "BI", "CRM", "sistemas"]
 LINKEDIN_CIDADE = "Caxias do Sul, Rio Grande do Sul, Brasil"   # raio de 25 km
 LINKEDIN_HORAS = 48          # so vaga publicada nas ultimas 48 h: o radar roda 3x/dia
 PAGINAS_LINKEDIN = 2         # ~10 vagas por pagina
