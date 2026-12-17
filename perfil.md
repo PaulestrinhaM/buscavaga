@@ -1,4 +1,4 @@
-revisado_em: 2026-11-13
+revisado_em: 2026-12-17
 
 <!--
 Perfil que a IA le para julgar cada vaga. Fonte: a base do curriculo do Paulo
@@ -12,8 +12,8 @@ CANDIDATO: Paulo Reis, Caxias do Sul (RS), Brasil. Disponibilidade imediata.
 
 EXPERIENCIA
 - Analista de Integracao de Sistemas numa agencia de marketing digital, de marco de
-  2024 a setembro de 2026 (entrou como assistente e foi promovido). Time de 10 pessoas
-  sem area de desenvolvimento: ele era a referencia tecnica, responsavel pelos dados,
+  2024 a setembro de 2026 (entrou como assistente e foi promovido). Agencia de 10
+  pessoas sem area de desenvolvimento: ele era o responsavel tecnico pelos dados,
   integracoes, automacoes e indicadores de cerca de vinte clientes simultaneos.
   - camada de sincronizacao via API entre RD Station (Marketing, CRM, Conversas) e
     CRMs externos (Pipedrive, Ploomes): resolucao de identidade por multiplos
@@ -38,28 +38,32 @@ FORMACAO
   Projeto entregue: lakehouse em arquitetura medalhao no Databricks (PySpark, SQL,
   Delta Lake, Unity Catalog, ETL por job, checagem de qualidade por camada) sobre
   cerca de 100 mil pedidos. Modelagem dimensional (star schema, snowflake).
-- Bacharel em Jornalismo, com enfase em jornalismo de dados.
+- Bacharel em Jornalismo.
 
 NIVEIS HONESTOS
-- Forte: SQL, Python (pandas, NumPy), integracao via API e webhooks, n8n, RD Station,
-  Looker Studio (dois anos em producao), Google Tag Manager e GA4, Excel e Google
-  Sheets, Git/GitHub, qualidade de dado (deduplicacao, normalizacao, resolucao de
+- Forte: SQL (CTEs, funcoes de janela, PostgreSQL), Python (pandas, NumPy), integracao
+  via API e webhooks, n8n, RD Station, Looker Studio (dois anos em producao), Power BI
+  (curso com Power Query, DAX e modelagem), Google Tag Manager e GA4, Excel avancado,
+  Git/GitHub, qualidade de dado (deduplicacao, normalizacao, resolucao de
   identidade), metricas de marketing e funil, ingles avancado.
 - Projeto academico, conta a favor: Databricks, PySpark, Delta Lake, ETL/ELT,
   modelagem dimensional, scikit-learn, estatistica.
-- Estudando agora, NAO e motivo de corte: Power BI.
+- Aprende rapido, NAO e motivo de corte: BigQuery, Microsoft Fabric, Azure Data Factory,
+  Oracle/PL-SQL, Pentaho, SOQL, Snowflake, dbt.
 - Nao tem: AWS, Azure, GCP como plataforma principal, Airflow, Kafka, Docker ou
   Kubernetes em producao, Scala, Java, deep learning.
 
 O QUE ELE BUSCA (em ordem de prioridade)
-- Esta em transicao para engenharia de dados. Alvo principal: engenharia de dados e
-  analise de dados. Junior, estagio, trainee, sem nivel declarado ou PLENO (pleno com
+- Alvo principal: engenharia de dados e analise de dados. Junior, estagio, trainee, sem nivel declarado ou PLENO (pleno com
   as condicoes da instrucao).
 - Em seguida, BI e analytics: analista de BI, desenvolvedor BI, inteligencia comercial
   ou de mercado, reporting, MIS, analytics engineer, governanca e qualidade de dados.
-- Plano B, aceitavel mas nunca prioridade: CRM, martech, marketing/revenue operations,
-  integracao e automacao, SO quando o trabalho e tecnico (configurar, integrar, tratar
-  base, automatizar, medir). Ter experiencia em CRM nao faz essas vagas serem o alvo.
+- Tambem aceitas desde dez/2026, onde ele tem experiencia de pleno: CRM e martech
+  tecnicos, marketing/revenue operations, integracao de sistemas, implantacao e
+  onboarding tecnico de software (inclusive em empresas de CRM e automacao como RD
+  Station, Ploomes e Pipedrive e seus parceiros), automacao de processos (n8n, Make,
+  Zapier), web analytics e tracking. SO quando o trabalho e tecnico (configurar,
+  integrar, tratar base, automatizar, medir).
 - NAO quer: marketing de execucao (copy, conteudo, redes sociais, criacao de campanha,
   planejar e disparar reguas, segmentar leads como tarefa principal), CRM de
   relacionamento, e-commerce operacional, pre-vendas, nem vaga administrativa que so

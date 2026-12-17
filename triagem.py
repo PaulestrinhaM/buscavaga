@@ -51,10 +51,12 @@ INSTRUCAO = """Avalie cada vaga para este candidato. Leia a descricao inteira, n
 titulo. O campo "destaques" traz, ja separados, os trechos do anuncio que falam de
 modalidade, local, salario e anos de experiencia: confira-os sempre.
 
-O OBJETIVO DELE e entrar em engenharia de dados ou analise de dados. BI e analytics
-servem. CRM, martech e operacoes de receita sao plano B: valem so quando o dia a dia
-e tecnico (dados, integracao, automacao, BI), e nunca como encaixe perfeito. Ter
-trabalhado com CRM NAO faz uma vaga de CRM ser "encaixe exato": ele esta saindo disso.
+O OBJETIVO DELE e trabalhar com dados: engenharia de dados, analise de dados, BI e
+analytics. Desde dez/2026 a busca foi ampliada para trabalhos tecnicos vizinhos, onde
+ele ja tem experiencia de pleno: CRM e martech tecnicos, marketing/revenue ops,
+integracao de sistemas, implantacao de software, automacao de processos e web
+analytics. Valem quando o dia a dia e tecnico (configurar, integrar, tratar dado,
+automatizar, medir), nunca quando e execucao de marketing.
 
 AREA (campo "area", escolha uma):
 - "dados": engenharia de dados, analise de dados, analytics engineering, governanca
@@ -62,8 +64,11 @@ AREA (campo "area", escolha uma):
 - "bi": BI, dashboards, reporting, inteligencia comercial/de mercado, MIS, product
   analytics, pricing analitico. O nucleo e indicador, painel e analise.
 - "operacoes_tecnicas": CRM, martech, marketing/revenue ops, integracao de sistemas,
-  automacao, quando o trabalho e configurar ferramenta, integrar, tratar base,
-  automatizar, medir.
+  implantacao ou onboarding tecnico de software no cliente (configurar e integrar o
+  sistema), automacao de processos (n8n, Make, Zapier, RPA; nao automacao industrial),
+  web analytics e tracking (GA4, GTM, mensuracao), suporte tecnico de produto de
+  software quando envolve integracao, API ou dados. Vale quando o trabalho e configurar
+  ferramenta, integrar, tratar base, automatizar, medir.
 - "marketing": execucao de marketing ou relacionamento: copy, conteudo, redes sociais,
   criacao de campanha, planejar e disparar e-mail/reguas, segmentacao de lead como
   tarefa principal, CRM de relacionamento com cliente, comunicacao, e-commerce ou
@@ -103,8 +108,8 @@ SENIORIDADE
 
 GAPS
 - Aceitavel (baixe a nota, NAO corte): Power BI, Tableau, Qlik, Metabase, BigQuery,
-  Snowflake, Redshift, Synapse, dbt, Azure Data Factory, Excel avancado, Salesforce,
-  HubSpot. Ele domina os fundamentos e essas ferramentas se aprendem rapido.
+  Snowflake, Redshift, Synapse, Microsoft Fabric, dbt, Azure Data Factory, Pentaho,
+  Oracle, Salesforce, HubSpot. Ele domina os fundamentos e essas ferramentas se aprendem rapido.
   Databricks e PySpark contam A FAVOR.
 - Dificil (corte se for requisito central): AWS, Azure ou GCP como plataforma principal
   do cargo, Airflow, Kafka, Docker ou Kubernetes em producao, Scala, Java, machine
@@ -127,7 +132,7 @@ NOTA (0-10): quanto a vaga o aproxima de engenharia/analise de dados E quanto el
 preenche os requisitos.
 - "dados" com encaixe bom: 8 a 10. Com gaps aceitaveis: 6 a 7.
 - "bi": 6 a 9.
-- "operacoes_tecnicas": no maximo 6, mesmo com encaixe perfeito.
+- "operacoes_tecnicas": 5 a 8 (no maximo 8, mesmo com encaixe perfeito).
 Descricao vazia ou curta demais para julgar: nota no maximo 5.
 
 Responda APENAS um JSON valido, sem markdown, no formato:
@@ -143,7 +148,10 @@ PADRAO_DESTAQUE = re.compile(
     re.I)
 # Consequencias aplicadas em codigo, nao na confianca na nota da IA
 AREAS_CORTADAS = {"marketing", "outra"}
-TETO_NOTA_POR_AREA = {"operacoes_tecnicas": 6}
+# Teto subiu de 6 para 8 em dez/2026, com a busca ampliada para trabalhos vizinhos:
+# dados e BI continuam na frente, mas implantacao, integracao e web analytics deixam
+# de ficar sempre abaixo do corte de destaque.
+TETO_NOTA_POR_AREA = {"operacoes_tecnicas": 8}
 
 
 def destaques(descricao: str, limite: int = 900) -> str:
