@@ -257,16 +257,20 @@ def test_hibrido_na_regiao_aprova():
 
 
 # --------------------------------------------------- regiao: so Caxias e vizinhas
-def test_hibrido_em_porto_alegre_reprova():
-    """Porto Alegre saiu da regiao: hibrido la nao serve."""
-    assert not filtro.avaliar(v("Analista de Dados Hibrido", local="Porto Alegre, RS"))
+def test_hibrido_em_porto_alegre_aprova():
+    """Desde 23/dez/2026, hibrido em Porto Alegre serve (presencial nao)."""
+    assert filtro.avaliar(v("Analista de Dados Hibrido", local="Porto Alegre, RS"))
     # formato do campo de local da Gupy
-    assert not filtro.avaliar(v("Analista de Dados",
-                                local="Porto Alegre, Rio Grande do Sul (hybrid)"))
+    assert filtro.avaliar(v("Analista de Dados",
+                            local="Porto Alegre, Rio Grande do Sul (hybrid)"))
 
 
 def test_presencial_em_porto_alegre_reprova():
-    assert not filtro.avaliar(v("Analista de Dados", local="Porto Alegre, RS"))
+    assert not filtro.avaliar(v("Analista de Dados", local="Porto Alegre, RS - Presencial"))
+
+
+def test_porto_alegre_sem_modalidade_fica_pendente_para_a_ia():
+    assert filtro.avaliar(v("Analista de Dados", local="Porto Alegre, RS"))
 
 
 def test_rs_fora_da_regiao_reprova():
@@ -535,7 +539,7 @@ def test_toda_vaga_coletada_aparece_uma_vez_no_registro(tmp_path, monkeypatch):
             Vaga("Analista de Dados Junior", "A", "Remoto", "http://a/1", "f", publicada_em=agora),
             Vaga("analista de dados junior", "a", "Remoto", "http://b/1", "f", publicada_em=agora),
             Vaga("Engenheiro de Dados", "B", "Remoto", "http://a/2", "f", publicada_em=agora),
-            Vaga("Vendedor", "C", "Remoto", "http://a/3", "f", publicada_em=agora),
+            Vaga("Soldador", "C", "Remoto", "http://a/3", "f", publicada_em=agora),
         ]
     monkeypatch.setattr(_main, "TODAS", {"falsa": falsa})
 
@@ -785,7 +789,7 @@ def test_titulo_vago_sem_bloqueio_vira_repescagem():
 @pytest.mark.parametrize("titulo,local", [
     ("Operacoes de Marketing Senior", "Remoto"),       # senioridade e rigida
     ("Operacoes de Marketing", "Sao Paulo, SP (hybrid)"),  # local e rigido
-    ("Vendedor Interno", "Remoto"),                    # area e rigida
+    ("Mecanico de Manutencao", "Remoto"),              # oficio e rigido
 ])
 def test_bloqueio_rigido_nao_vai_para_repescagem(titulo, local):
     vaga = v(titulo, local=local)
@@ -836,7 +840,7 @@ def test_cargos_de_bi_e_entrada_aprovam(titulo):
 # --------------------------------------------------- piso salarial
 def test_salario_declarado_abaixo_do_piso_bloqueia():
     vaga = v("Analista de Dados Junior")
-    vaga.salario_max = 3000
+    vaga.salario_max = 2500
     assert not filtro.avaliar(vaga)
     assert "piso" in vaga.motivo
 
@@ -875,13 +879,16 @@ def test_encontros_presenciais_nao_derrubam_vaga_remota():
     assert filtro.avaliar(vaga)
 
 
-def test_repescagem_exige_sinal_de_dados_na_descricao():
+def test_busca_ampla_repesca_sem_sinal_de_dados_mas_bloqueia_oficio():
     mecanico = v("Mecanico Automotivo", local="Caxias do Sul, RS",
                  descricao="Manutencao de veiculos e diagnostico de motor.")
     pricing = v("Analista de Pricing", local="Caxias do Sul, RS",
                 descricao="Montar dashboards de preco em Power BI e SQL.")
+    adm = v("Assistente Administrativo", local="Caxias do Sul, RS",
+            descricao="Rotinas de escritorio e atendimento a clientes.")
     assert not filtro.avaliar(mecanico) and not mecanico.repescagem
     assert not filtro.avaliar(pricing) and pricing.repescagem
+    assert not filtro.avaliar(adm) and adm.repescagem
 
 
 # --------------------------------------------------- nov/2026: "a confirmar" nao e remoto
@@ -908,14 +915,20 @@ def test_marca_a_confirmar_sem_descricao_fica_pendente():
     assert filtro.avaliar(vaga)
 
 
-@pytest.mark.parametrize("titulo", [
-    "Consultor de Vendas - Caxias do Sul", "Assistente de Vendas", "Promotor de Vendas",
-    "Analista de Pré-Vendas BDR - SMB", "SDR Junior", "Executivo de Contas",
-    "Servente de Limpeza", "Ajudante de Limpeza",
-])
-def test_vendas_e_limpeza_bloqueadas_no_titulo(titulo):
+@pytest.mark.parametrize("titulo", ["Servente de Limpeza", "Ajudante de Limpeza",
+                                    "Operador de Producao"])
+def test_limpeza_e_oficio_bloqueados_no_titulo(titulo):
     vaga = v(titulo, local="Caxias do Sul, RS")
     assert not filtro.avaliar(vaga) and not vaga.repescagem
+
+
+@pytest.mark.parametrize("titulo", [
+    "Consultor de Vendas - Caxias do Sul", "Assistente de Vendas",
+    "Analista de Pré-Vendas BDR - SMB", "SDR Junior", "Executivo de Contas",
+])
+def test_vendas_vai_para_a_ia_na_busca_ampla(titulo):
+    vaga = v(titulo, local="Caxias do Sul, RS")
+    assert not filtro.avaliar(vaga) and vaga.repescagem
 
 
 @pytest.mark.parametrize("titulo", [

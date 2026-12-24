@@ -126,35 +126,33 @@ GRUPOS_NO_TITULO = [
     "afirmativa", "afirmativas",
 ]
 RESSALVAS_TITULO = ["tambem", "inclusive", "aberta", "elegivel", "nao exclusiva"]
-# Ruido recorrente em board de vaga.
+# Busca ampla (23/dez/2026): ele aceita qualquer area em que preencha os requisitos.
+# Vendas, atendimento, administrativo, RH, recepcao e ciencia de dados junior sairam
+# do bloqueio. Fica aqui so o que exige formacao, registro ou oficio que ele nao tem,
+# e dev puro.
 BLOQUEIO_RUIDO = [
-    "vendedor", "vendedora", "comercial externo", "representante", "caixa",
-    "atendente", "auxiliar de limpeza", "motorista",
-    # vendas como funcao (nov/2026). "Dados de vendas" e "BI comercial" seguem passando:
-    # so entra o nome do cargo de quem vende
-    "consultor de vendas", "consultora de vendas", "assistente de vendas",
-    "promotor de vendas", "promotora de vendas", "executivo de vendas",
-    "executiva de vendas", "executivo de contas", "executiva de contas",
-    "account executive", "agente de vendas", "vendas externas", "vendas internas",
-    "pre-vendas", "pre vendas", "pre-venda", "bdr", "sdr", "inside sales",
-    "televendas", "closer",
+    "auxiliar de limpeza", "motorista",
     "servente", "ajudante de limpeza", "agente de limpeza", "zelador", "zeladora", "enfermeir", "professor",
-    "recepcionista", "estoquista", "soldador", "torneiro", "operador de maquina",
+    "soldador", "torneiro", "operador de maquina",
+    # oficio e chao de fabrica: a busca por cidade da Gupy traz centenas e cada um
+    # gastaria cota da IA na busca ampla
+    "mecanico", "mecanica de", "repositor", "repositora", "montador", "montadora",
+    "auxiliar de producao", "operador de producao", "operador de empilhadeira",
+    "pedreiro", "cozinheir", "padeir", "acougueir", "costureir", "pintor industrial",
     # na serra gaucha "automacao" e quase sempre industrial, nao de processos
     "automacao industrial", "clp", "pcp", "manutencao", "eletricista",
-    "seguranca do trabalho", "contabil", "fiscal", "juridico", "rh",
+    "seguranca do trabalho", "contabil", "fiscal", "juridico",
     # dev puro nao e o alvo
     "front-end", "frontend", "mobile", "ios", "android", "unity", "qa",
-    # machine learning saiu do escopo. So no titulo: ML citado na descricao de
-    # vaga de analista nao bloqueia.
     "machine learning engineer", "ml engineer", "engenheiro de machine learning",
-    "engenheira de machine learning", "cientista de dados", "data scientist",
+    "engenheira de machine learning",
     "deep learning", "visao computacional", "computer vision", "nlp engineer", "mlops",
 ]
 
 # ---------------------------------------------------------------- localizacao
-# Regra: remoto em qualquer lugar do Brasil, ou qualquer modalidade em CIDADES_REGIAO.
-# Hibrido ou presencial fora da regiao (Porto Alegre inclusive) e descartado.
+# Regra: remoto em qualquer lugar do Brasil, qualquer modalidade em CIDADES_REGIAO, ou
+# hibrido em CIDADES_HIBRIDO (Porto Alegre, desde 23/dez/2026). Presencial fora da
+# regiao e descartado.
 TERMOS_REMOTO = ["remoto", "remote", "home office", "anywhere", "100% remoto"]
 TERMOS_HIBRIDO = ["hibrido", "hibrida", "hybrid", "semipresencial", "semi-presencial"]
 # Fontes internacionais usam o campo de local para a RESTRICAO geografica
@@ -198,6 +196,8 @@ CIDADES_REGIAO = [
     "caxias do sul", "farroupilha", "bento goncalves", "flores da cunha",
     "sao marcos", "garibaldi",
 ]
+# Fora da regiao, aqui vale hibrido (nao presencial).
+CIDADES_HIBRIDO = ["porto alegre"]
 
 # ---------------------------------------------------------------- score
 PESOS = {
@@ -255,6 +255,9 @@ TERMOS_GUPY = [
     "CRM", "integracao", "marketing operations", "revenue operations",
     # vizinhos tecnicos (dez/2026)
     "implantacao", "onboarding", "web analytics", "automacao de marketing", "martech",
+    # busca ampla (23/dez/2026)
+    "analista", "assistente", "marketing", "comunicacao", "customer success",
+    "suporte", "atendimento", "administrativo",
 ]
 # Cidades da regiao buscadas sem termo: presencial e hibrido valem, e o filtro de
 # titulo decide depois. Caxias publica centenas por semana, por isso mais paginas.
@@ -279,8 +282,12 @@ TERMOS_LINKEDIN = [
     "analista de dados", "engenheiro de dados", "analista de BI",
     "business intelligence", "analytics engineer", "analista de CRM",
     "analista de implantação",
+    # busca ampla (23/dez/2026)
+    "analista de marketing", "customer success", "analista de suporte",
+    "assistente administrativo", "analista de comunicação",
 ]
-TERMOS_LINKEDIN_REGIAO = ["dados", "BI", "CRM", "sistemas"]
+TERMOS_LINKEDIN_REGIAO = ["dados", "BI", "CRM", "sistemas",
+                          "analista", "assistente", "marketing", "administrativo"]
 LINKEDIN_CIDADE = "Caxias do Sul, Rio Grande do Sul, Brasil"   # raio de 25 km
 LINKEDIN_HORAS = 48          # so vaga publicada nas ultimas 48 h: o radar roda 3x/dia
 PAGINAS_LINKEDIN = 2         # ~10 vagas por pagina
@@ -296,16 +303,17 @@ CIDADES_VAGASCOM = ["Caxias do Sul RS", "Farroupilha RS", "Bento Goncalves RS"]
 CIDADES_SOLIDES = ["caxias-do-sul-rs", "farroupilha-rs", "bento-goncalves-rs"]
 PAGINAS_SOLIDES = 4          # 14 vagas por pagina
 
-# Google Jobs via SerpApi: (busca, local). Uma rodada por dia, cota de 250/mes.
+# Google Jobs via SerpApi: (busca, local). Uma rodada por dia, cota de 250/mes:
+# no maximo 8 buscas. Na busca ampla, duas trocaram de lugar com as novas.
 TERMOS_GOOGLE = [
     ("analista de dados remoto", "Brazil"),
     ("engenheiro de dados remoto", "Brazil"),
     ("analista de BI remoto", "Brazil"),
-    ("analytics engineer remoto", "Brazil"),
     ("analista de CRM remoto", "Brazil"),
     ("analista de dados", "Caxias do Sul, State of Rio Grande do Sul, Brazil"),
     ("analista de BI", "Caxias do Sul, State of Rio Grande do Sul, Brazil"),
-    ("CRM marketing", "Caxias do Sul, State of Rio Grande do Sul, Brazil"),
+    ("analista hibrido", "Porto Alegre, State of Rio Grande do Sul, Brazil"),
+    ("assistente administrativo", "Caxias do Sul, State of Rio Grande do Sul, Brazil"),
 ]
 
 # Turnos de coleta, em hora de Brasilia (UTC-3, sem horario de verao). O GitHub dispara
@@ -319,7 +327,7 @@ DIAS_MAX_ANUNCIO = 10   # descarta anuncio mais velho que isso
 # Piso de remuneracao mensal, CLT ou PJ. So corta salario DECLARADO pela vaga: a
 # estimativa da Adzuna (salary_is_predicted) nao conta. A IA aplica o mesmo piso
 # ao que estiver escrito na descricao.
-PISO_SALARIAL = 4000
+PISO_SALARIAL = 3000   # era 4000 ate 23/dez/2026
 EXIGIR_DATA = True      # sem data de publicacao, descarta: quase sempre e anuncio antigo
 
 
@@ -339,7 +347,10 @@ STANDBY_LOTE = 20                    # lote menor que o normal: prompt curto fal
 # descricao. Pega titulo vago que esconde o trabalho dele. Teto por ciclo para nao
 # sobrecarregar a cota; o excedente fica para o ciclo seguinte.
 REPESCAGEM = True
-MAX_REPESCAGEM = 80                  # acima disso, a repescagem vai para o stand-by
+# Busca ampla: a repescagem deixa de exigir sinal de dados no anuncio. Todo titulo que
+# passa nos bloqueios rigidos e no local vai para a IA, que julga pelos requisitos.
+BUSCA_AMPLA = True
+MAX_REPESCAGEM = 150                 # acima disso, a repescagem vai para o stand-by
 DESCRICAO_IA = 6000                  # caracteres da descricao por vaga (era 1200: a modalidade
                                      # costuma estar no fim do anuncio e ficava de fora)
 MAX_VAGAS_IA = 15                    # vagas por chamada: lote grande com descricao longa

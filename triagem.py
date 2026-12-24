@@ -51,12 +51,13 @@ INSTRUCAO = """Avalie cada vaga para este candidato. Leia a descricao inteira, n
 titulo. O campo "destaques" traz, ja separados, os trechos do anuncio que falam de
 modalidade, local, salario e anos de experiencia: confira-os sempre.
 
-O OBJETIVO DELE e trabalhar com dados: engenharia de dados, analise de dados, BI e
-analytics. Desde dez/2026 a busca foi ampliada para trabalhos tecnicos vizinhos, onde
-ele ja tem experiencia de pleno: CRM e martech tecnicos, marketing/revenue ops,
-integracao de sistemas, implantacao de software, automacao de processos e web
-analytics. Valem quando o dia a dia e tecnico (configurar, integrar, tratar dado,
-automatizar, medir), nunca quando e execucao de marketing.
+O OBJETIVO DELE mudou em 23/dez/2026: ele aceita vaga de QUALQUER area, desde que
+preencha os requisitos. Dados, BI e analytics continuam sendo o que ele mais quer, e
+os trabalhos tecnicos vizinhos (CRM e martech, marketing/revenue ops, integracao,
+implantacao de software, automacao, web analytics) vem logo depois, porque ali ele tem
+experiencia de pleno. Mas marketing, comunicacao, atendimento, suporte, customer
+success, administrativo, vendas e outras areas tambem valem quando ele cumpre o que o
+anuncio exige.
 
 AREA (campo "area", escolha uma):
 - "dados": engenharia de dados, analise de dados, analytics engineering, governanca
@@ -115,16 +116,23 @@ GAPS
   do cargo, Airflow, Kafka, Docker ou Kubernetes em producao, Scala, Java, machine
   learning ou ciencia de dados como funcao principal.
 
-ORIGEM: "regra" = o titulo bateu com um cargo do perfil; "repescagem" = nao bateu, e
-so vale se a descricao mostrar com clareza area "dados", "bi" ou "operacoes_tecnicas".
+ORIGEM: "regra" = o titulo bateu com um cargo do perfil; "repescagem" = nao bateu. Na
+repescagem, qualquer area vale se ele preencher os requisitos.
+
+REQUISITOS: o centro da decisao. Corte (vale=false) quando o anuncio exige como
+obrigatorio algo que ele nao tem e nao aprende em uma semana: formacao especifica
+(Contabilidade, Direito, Enfermagem, Engenharia com registro), registro profissional
+(CRC, OAB, CREA, COREN), CNH profissional, curso tecnico de oficio, idioma alem do
+ingles, ou anos de experiencia numa funcao que ele nunca exerceu (ex.: 3 anos de
+vendas). "Superior completo" generico, "desejavel" e "diferencial" NAO cortam.
 
 ELIMINATORIO (vale=false):
-- Area "marketing" ou "outra".
-- Modalidade hibrido ou presencial fora de Caxias do Sul e vizinhas (Farroupilha,
-  Bento Goncalves, Flores da Cunha, Garibaldi, Sao Marcos). Porto Alegre e Sao Paulo
-  inclusive. "nao_informado" NAO e eliminatorio: a vaga segue com aviso.
+- Requisito obrigatorio que ele nao cumpre (ver REQUISITOS).
+- Modalidade presencial fora de Caxias do Sul e vizinhas (Farroupilha, Bento
+  Goncalves, Flores da Cunha, Garibaldi, Sao Marcos). Hibrido so vale nessas cidades
+  ou em Porto Alegre. "nao_informado" NAO e eliminatorio: a vaga segue com aviso.
 - Senioridade fora do aceito, ou gap dificil como requisito central.
-- Remuneracao DECLARADA abaixo de R$ 4.000 por mes, CLT ou PJ (bolsa inclusive). Sem
+- Remuneracao DECLARADA abaixo de R$ 3.000 por mes, CLT ou PJ (bolsa inclusive). Sem
   salario informado NAO e corte.
 - Vaga afirmativa exclusiva para um grupo (mencao a diversidade nao conta).
 
@@ -133,6 +141,8 @@ preenche os requisitos.
 - "dados" com encaixe bom: 8 a 10. Com gaps aceitaveis: 6 a 7.
 - "bi": 6 a 9.
 - "operacoes_tecnicas": 5 a 8 (no maximo 8, mesmo com encaixe perfeito).
+- "marketing": 4 a 7, conforme o encaixe nos requisitos.
+- "outra": 3 a 6, conforme o encaixe nos requisitos.
 Descricao vazia ou curta demais para julgar: nota no maximo 5.
 
 Responda APENAS um JSON valido, sem markdown, no formato:
@@ -147,11 +157,13 @@ PADRAO_DESTAQUE = re.compile(
     r"remunera|R\$|bolsa|CLT|PJ\b|anos de experi|years of experience|experi[eê]ncia (?:m[ií]nima|de \d)",
     re.I)
 # Consequencias aplicadas em codigo, nao na confianca na nota da IA
-AREAS_CORTADAS = {"marketing", "outra"}
+# Busca ampla (23/dez/2026): nenhuma area e cortada so por ser area. O que corta e
+# requisito que ele nao cumpre, e quem julga e a IA.
+AREAS_CORTADAS: set[str] = set()
 # Teto subiu de 6 para 8 em dez/2026, com a busca ampliada para trabalhos vizinhos:
 # dados e BI continuam na frente, mas implantacao, integracao e web analytics deixam
 # de ficar sempre abaixo do corte de destaque.
-TETO_NOTA_POR_AREA = {"operacoes_tecnicas": 8}
+TETO_NOTA_POR_AREA = {"operacoes_tecnicas": 8, "marketing": 7, "outra": 6}
 
 
 def destaques(descricao: str, limite: int = 900) -> str:
@@ -168,6 +180,12 @@ def _na_regiao(vaga) -> bool:
     from vaga import normalizar
     alvo = normalizar(vaga.local)
     return any(c in alvo for c in config.CIDADES_REGIAO)
+
+
+def _no_hibrido_aceito(vaga) -> bool:
+    from vaga import normalizar
+    alvo = normalizar(f"{vaga.local} {vaga.titulo} {vaga.descricao}")
+    return any(c in alvo for c in config.CIDADES_HIBRIDO)
 
 
 def aplicar_veredito(vaga, veredito: dict) -> tuple[bool, str]:
@@ -187,7 +205,8 @@ def aplicar_veredito(vaga, veredito: dict) -> tuple[bool, str]:
         modalidade = "nao_informado"
     vaga.extras["modalidade"], vaga.extras["evidencia"] = modalidade, evidencia
     regiao = _na_regiao(vaga)
-    if modalidade in ("hibrido", "presencial") and not regiao:
+    hibrido_aceito = modalidade == "hibrido" and _no_hibrido_aceito(vaga)
+    if modalidade in ("hibrido", "presencial") and not regiao and not hibrido_aceito:
         prova = f' ("{evidencia}")' if evidencia else ""
         return False, f"{modalidade} fora da regiao{prova}: {motivo}"
     try:

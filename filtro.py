@@ -148,6 +148,15 @@ def local_aceito(vaga: Vaga) -> bool:
     alvo = normalizar(f"{vaga.local} {vaga.titulo}").replace(marca, "")
     if _contem(alvo, config.CIDADES_REGIAO):
         return True
+    # Porto Alegre: hibrido vale, presencial nao. Sem modalidade no texto, passa
+    # pendente e a IA decide lendo o anuncio (triagem.aplicar_veredito).
+    if _contem(alvo, config.CIDADES_HIBRIDO):
+        texto = f"{alvo} {normalizar(vaga.descricao)}"
+        if _contem_palavra(texto, config.TERMOS_HIBRIDO):
+            return True
+        if _contem_palavra(texto, config.SINAIS_PRESENCIAL):
+            return False
+        return True
     # fora da regiao, hibrido ou presencial declarado no local/titulo encerra:
     # "auxilio home office" na descricao nao transforma vaga hibrida em remota
     if _contem_palavra(alvo, config.TERMOS_HIBRIDO + config.SINAIS_PRESENCIAL):
@@ -247,7 +256,8 @@ def avaliar(vaga: Vaga) -> bool:
         # candidata a repescagem, onde a IA le a descricao
         vaga.trilha = trilha(vaga.titulo_norm)
         gringa = vaga.fonte.split(":")[0] in config.FONTES_SEM_REPESCAGEM
-        sinal = _contem_palavra(vaga.texto_busca, config.SINAIS_REPESCAGEM)
+        sinal = (getattr(config, "BUSCA_AMPLA", False)
+                 or _contem_palavra(vaga.texto_busca, config.SINAIS_REPESCAGEM))
         vaga.repescagem = bool(sinal) and local_aceito(vaga) and not gringa
         return False
 

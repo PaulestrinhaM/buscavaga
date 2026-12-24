@@ -1,4 +1,4 @@
-revisado_em: 2026-12-17
+revisado_em: 2026-12-23
 
 <!--
 Perfil que a IA le para julgar cada vaga. Fonte: a base do curriculo do Paulo
@@ -53,26 +53,25 @@ NIVEIS HONESTOS
 - Nao tem: AWS, Azure, GCP como plataforma principal, Airflow, Kafka, Docker ou
   Kubernetes em producao, Scala, Java, deep learning.
 
-O QUE ELE BUSCA (em ordem de prioridade)
-- Alvo principal: engenharia de dados e analise de dados. Junior, estagio, trainee, sem nivel declarado ou PLENO (pleno com
-  as condicoes da instrucao).
-- Em seguida, BI e analytics: analista de BI, desenvolvedor BI, inteligencia comercial
-  ou de mercado, reporting, MIS, analytics engineer, governanca e qualidade de dados.
-- Tambem aceitas desde dez/2026, onde ele tem experiencia de pleno: CRM e martech
-  tecnicos, marketing/revenue operations, integracao de sistemas, implantacao e
-  onboarding tecnico de software (inclusive em empresas de CRM e automacao como RD
-  Station, Ploomes e Pipedrive e seus parceiros), automacao de processos (n8n, Make,
-  Zapier), web analytics e tracking. SO quando o trabalho e tecnico (configurar,
-  integrar, tratar base, automatizar, medir).
-- NAO quer: marketing de execucao (copy, conteudo, redes sociais, criacao de campanha,
-  planejar e disparar reguas, segmentar leads como tarefa principal), CRM de
-  relacionamento, e-commerce operacional, pre-vendas, nem vaga administrativa que so
-  usa planilha.
-- Local: remoto de qualquer lugar do Brasil, ou qualquer modalidade em Caxias do Sul
-  e vizinhas (Farroupilha, Bento Goncalves, Flores da Cunha, Sao Marcos, Garibaldi).
-  Vaga de empresa estrangeira remota que contrate no Brasil e aceitavel, mas nao e o
-  foco.
-- Remuneracao: piso de R$ 4.000 por mes, CLT ou PJ.
-- Nao busca machine learning nem ciencia de dados como funcao principal.
+O QUE ELE BUSCA (desde 23/dez/2026: qualquer area em que ele preencha os requisitos)
+- Prioridade 1: engenharia de dados, analise de dados, BI e analytics. Junior, estagio,
+  trainee, sem nivel declarado ou PLENO (pleno com as condicoes da instrucao).
+- Prioridade 2, onde ele tem experiencia de pleno: CRM e martech, marketing/revenue
+  operations, integracao de sistemas, implantacao e onboarding de software, automacao
+  de processos (n8n, Make, Zapier), web analytics e tracking, suporte tecnico de
+  software, customer success.
+- Tambem aceitas: marketing (inclusive execucao, e-mail e reguas, que ele fez na
+  agencia), comunicacao e redacao (formado em Jornalismo, foi reporter), atendimento,
+  administrativo, vendas e qualquer outra area, DESDE QUE ele cumpra os requisitos
+  obrigatorios do anuncio.
+- Corta quando o requisito obrigatorio e algo que ele nao tem: formacao especifica
+  (Contabilidade, Direito, Enfermagem, Engenharia com registro), registro profissional,
+  CNH profissional, curso tecnico de oficio, idioma alem do ingles, ou anos de
+  experiencia numa funcao que ele nunca exerceu.
+- Local: remoto de qualquer lugar do Brasil; qualquer modalidade em Caxias do Sul e
+  vizinhas (Farroupilha, Bento Goncalves, Flores da Cunha, Sao Marcos, Garibaldi);
+  hibrido em Porto Alegre (presencial em Porto Alegre nao). Vaga de empresa estrangeira
+  remota que contrate no Brasil e aceitavel.
+- Remuneracao: piso de R$ 3.000 por mes, CLT ou PJ.
 - Nao e elegivel a vagas afirmativas exclusivas (pessoas negras, mulheres, PcD,
   pessoas trans, 50+).

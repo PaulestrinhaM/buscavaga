@@ -13,7 +13,7 @@ def test_perfil_le_data_e_tira_comentario():
 
 
 def test_perfil_tem_o_que_a_instrucao_usa():
-    assert "R$ 4.000" in triagem.PERFIL
+    assert "R$ 3.000" in triagem.PERFIL
     assert "Power BI" in triagem.PERFIL
     assert "PLENO" in triagem.PERFIL
 
@@ -64,10 +64,18 @@ def test_dados_mantem_a_nota():
     assert v.score == 9
 
 
-def test_marketing_e_outra_caem_mesmo_com_vale_true():
-    for area in ("marketing", "outra"):
-        vale, motivo = triagem.aplicar_veredito(_vaga(), {"vale": True, "area": area, "nota": 10})
-        assert not vale and area in motivo
+def test_busca_ampla_marketing_e_outra_passam_com_teto():
+    for area, teto in (("marketing", 7), ("outra", 6)):
+        vaga = _vaga()
+        vale, _ = triagem.aplicar_veredito(vaga, {"vale": True, "area": area, "nota": 10})
+        assert vale and vaga.score <= teto
+
+
+def test_hibrido_em_porto_alegre_passa_e_presencial_cai():
+    hib = {"vale": True, "area": "dados", "modalidade": "hibrido", "nota": 8}
+    pres = {"vale": True, "area": "dados", "modalidade": "presencial", "nota": 8}
+    assert triagem.aplicar_veredito(_vaga("Porto Alegre, RS"), hib)[0]
+    assert not triagem.aplicar_veredito(_vaga("Porto Alegre, RS"), pres)[0]
 
 
 def test_hibrido_cai_fora_da_regiao_e_passa_na_regiao():
